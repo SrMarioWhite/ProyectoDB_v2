@@ -1,3 +1,14 @@
+async def obtener_libros_por_autor(autor_id: int):
+    query = """
+        SELECT l.libro_id, l.titulo, l.fecha_publicacion
+        FROM libros l
+        JOIN "Autores_Libros" al ON l.libro_id = al.libro_id
+        WHERE al.autor_id = $1;
+    """
+    async with pool.acquire() as connection:
+        filas = await connection.fetch(query, autor_id)
+        return [dict(fila) for fila in filas]
+
 async def obtener_autores(conn) -> list[dict]:
     rows = await conn.fetch(
         "SELECT * FROM autores ORDER BY id"

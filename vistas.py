@@ -12,6 +12,14 @@ from repositorio import (
 router = APIRouter(tags=["vistas"])
 templates = Jinja2Templates(directory="templates")
 
+@app.get("/autores/{autor_id}/libros", response_class=HTMLResponse)
+async def ver_libros_autor(request: Request, autor_id: int):
+    libros = await obtener_libros_por_autor(autor_id)
+    return templates.TemplateResponse(
+        "partials/modal_libros_autor.html", 
+        {"request": request, "libros": libros, "autor_id": autor_id}
+    )
+
 @router.get("/")
 async def inicio(request: Request):
     return templates.TemplateResponse(

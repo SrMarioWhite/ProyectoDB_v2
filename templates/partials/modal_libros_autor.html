@@ -1,0 +1,21 @@
+
+
+<div class="modal-backdrop">
+    <div class="modal-contenido">
+        <h3>Libros asignados al autor</h3>
+        
+        {% if libros %}
+            <ul>
+                {% for libro in libros %}
+                    <li>
+                        <strong>{{ libro.titulo }}</strong> ({{ libro.fecha_publicacion }})
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Este autor no tiene libros asignados.</p>
+        {% endif %}
+
+        <button onclick="document.getElementById('contenedor-modal').innerHTML = ''">Cerrar</button>
+    </div>
+</div>
