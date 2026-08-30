@@ -5,12 +5,11 @@
 
 
 {% block content %}
+    <h2>Gestión de Autores</h2>
 
-<h1 class="mb-4">
-    Autores
-</h1>
-<div id="contenedor-modal"></div>
+    {% include "componentes/tabla_autores.html" %}
 
+    <div id="contenedor-modal"></div>
 {{ formulario_crear_autor() }}
 
 

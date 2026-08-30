@@ -1,21 +1,30 @@
+<div id="modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: #242424; padding: 25px; border-radius: 8px; min-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <h3 style="margin-top: 0; color: white;">Libros relacionados</h3>
 
-
-<div class="modal-backdrop">
-    <div class="modal-contenido">
-        <h3>Libros asignados al autor</h3>
-        
         {% if libros %}
-            <ul>
-                {% for libro in libros %}
-                    <li>
-                        <strong>{{ libro.titulo }}</strong> ({{ libro.fecha_publicacion }})
-                    </li>
-                {% endfor %}
-            </ul>
+            <table style="width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 20px; color: white;">
+                <thead>
+                    <tr>
+                        <th style="border-bottom: 1px solid #555; padding: 8px 0;">Título</th>
+                        <th style="border-bottom: 1px solid #555; padding: 8px 0;">Publicación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #444;">{{ libro.titulo }}</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #444;">{{ libro.fecha_publicacion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         {% else %}
-            <p>Este autor no tiene libros asignados.</p>
+            <p style="color: #ccc;">Este autor no tiene libros registrados.</p>
         {% endif %}
 
-        <button onclick="document.getElementById('contenedor-modal').innerHTML = ''">Cerrar</button>
+        <div style="text-align: right;">
+            <button onclick="document.getElementById('contenedor-modal').innerHTML = ''" style="padding: 8px 16px; cursor: pointer; background: #555; color: white; border: none; border-radius: 4px;">Cerrar</button>
+        </div>
     </div>
 </div>

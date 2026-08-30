@@ -1,3 +1,21 @@
 {% from "componentes/fila_autor.html" import fila_autor %}
+<tr>
+    <td>{{ autor.id }}</td>
+    <td>{{ autor.nombre }}</td>
+    <td>{{ autor.pais }}</td>
+    <td>{{ autor.nacimiento }}</td>
+    <td>
+        <button hx-get="/autores/{{ autor.id }}/editar" 
+                hx-target="closest tr" 
+                hx-swap="outerHTML">
+            Editar
+        </button>
 
+        <button hx-get="/autores/{{ autor.id }}/libros" 
+                hx-target="#contenedor-modal" 
+                hx-swap="innerHTML">
+            Ver libros
+        </button>
+    </td>
+</tr>
 {{ fila_autor(autor) }}
